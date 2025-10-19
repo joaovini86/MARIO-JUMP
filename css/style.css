@@ -1,0 +1,284 @@
+/* ============================================================
+   🎨 ESTILOS GERAIS DE LAYOUT
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo principal da página */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    /* Layout em colunas: jogo + ranking */
+    overflow: hidden;
+    /* Remove as barras de rolagem */
+}
+
+/* ============================================================
+   🎮 ÁREA PRINCIPAL DO JOGO
+   ============================================================ */
+.game-board {
+    width: 80vw;
+    /* Ocupa 80% da largura da tela */
+    height: 100vh;
+    /* Ocupa 100% da altura */
+    position: relative;
+    overflow: hidden;
+    border-right: 5px solid #333;
+    /* Linha separando o ranking */
+    background: linear-gradient(#87CEEB, white);
+    /* Céu e chão */
+}
+
+/* ============================================================
+   🏁 TELAS DE SOBREPOSIÇÃO (INÍCIO E GAME OVER)
+   ============================================================ */
+.start-screen,
+.game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-shadow: 2px 2px 4px #000;
+    background-color: rgba(0, 0, 0, 0.7);
+    /* Fundo escuro translúcido */
+}
+
+/* Tela inicial com imagem animada */
+.start-screen {
+    background-image: url('../images/back.gif');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Títulos principais */
+.start-screen h2,
+.game-over-screen h1 {
+    font-size: 5vw;
+    /* Responsivo ao tamanho da tela */
+    margin-bottom: 20px;
+}
+
+/* Campo de entrada do nome do jogador */
+.start-screen input {
+    padding: 15px;
+    font-size: 1.5rem;
+    width: 30%;
+    min-width: 300px;
+    margin-bottom: 20px;
+
+    text-align: center;
+    border: 2px solid white;
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+}
+
+/* Botões principais */
+.start-button,
+.restart-button,
+.change-name-button {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: transform 0.2s, background-color 0.3s;
+    margin-top: 10px;
+}
+
+/* Efeito ao passar o mouse */
+.start-button:hover,
+.restart-button:hover,
+.change-name-button:hover {
+    transform: scale(1.05);
+}
+
+/* Cores específicas para cada botão */
+.start-button {
+    background-color: #E52521;
+}
+
+/* Vermelho Mario */
+.restart-button {
+    background-color: #4CAF50;
+}
+
+/* Verde reiniciar */
+.change-name-button {
+    background-color: #008CBA;
+}
+
+/* Azul nome */
+
+/* Texto de pontuação final */
+.game-over-screen p {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   🧮 PLACAR E INFORMAÇÕES DO JOGADOR
+   ============================================================ */
+.score-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+
+    background: rgba(255, 255, 255, 0.7);
+    padding: 10px 15px;
+    border-radius: 8px;
+
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Exibição do nome do jogador */
+.current-player {
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+/* ============================================================
+   👾 ELEMENTOS DO JOGO (PERSONAGENS E OBJETOS)
+   ============================================================ */
+.mario {
+    width: 150px;
+    position: absolute;
+    bottom: 0;
+}
+
+.pipe {
+    width: 80px;
+    position: absolute;
+    bottom: 0;
+}
+
+.clouds {
+    width: 550px;
+    position: absolute;
+    animation: clouds-animation 20s infinite linear;
+}
+
+/* ============================================================
+   🏆 PAINEL DE RANKING (LADO DIREITO)
+   ============================================================ */
+.leaderboard {
+    width: 20vw;
+    /* 20% da tela (lado direito) */
+    height: 100vh;
+    padding: 20px;
+
+    background-color: #222;
+    color: white;
+
+    overflow-y: auto;
+    /* Permite rolagem se tiver muitos jogadores */
+}
+
+/* Título do ranking */
+.leaderboard h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+
+    font-size: 24px;
+    border-bottom: 2px solid #555;
+}
+
+/* Lista de pontuações */
+.leaderboard ol {
+    list-style: none;
+    padding: 0;
+}
+
+.leaderboard li {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 8px 5px;
+    font-size: 18px;
+    border-bottom: 1px solid #444;
+}
+
+/* Remove a borda do último item */
+.leaderboard li:last-child {
+    border-bottom: none;
+}
+
+/* Contador total de jogadores */
+.total-players {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #555;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   ⚙️ CLASSES AUXILIARES E ANIMAÇÕES
+   ============================================================ */
+
+/* Esconde elementos na tela */
+.hidden {
+    display: none !important;
+}
+
+/* Animação de pulo do Mario */
+.jump {
+    animation: jump 500ms ease-out;
+}
+
+/* Movimento do cano (direita → esquerda) */
+@keyframes pipe-animation {
+    from {
+        right: -80px;
+    }
+
+    to {
+        right: 100%;
+    }
+}
+
+/* Animação do pulo */
+@keyframes jump {
+    0% {
+        bottom: 0;
+    }
+
+    40% {
+        bottom: 180px;
+    }
+
+    100% {
+        bottom: 0;
+    }
+}
+
+/* Movimento das nuvens (passando ao fundo) */
+@keyframes clouds-animation {
+    from {
+        right: -550px;
+    }
+
+    to {
+        right: 100%;
+    }
+}

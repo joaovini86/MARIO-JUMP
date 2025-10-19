@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 🎨 Arquivo de estilos CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- 🔥 SDKs do Firebase (App + Firestore) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- 🎮 Script principal do jogo (JavaScript) -->
+    <script src="./js/script.js" defer></script>
+
+    <title>Mario Jump</title>
+</head>
+<body>
+
+    <!-- ======================================================
+         🎮 ÁREA PRINCIPAL DO JOGO
+    ======================================================= -->
+    <div class="game-board">
+
+        <!-- 🏁 Tela inicial do jogo -->
+        <div class="start-screen">
+            <h2>Mario Jump</h2>
+            <input type="text" id="playerName" placeholder="Digite seu nome" maxlength="15">
+            <button class="start-button">Jogar</button>
+        </div>
+
+        <!-- 💀 Tela de Game Over -->
+        <div class="game-over-screen hidden">
+            <h1>Game Over</h1>
+            <p>Sua pontuação foi: <span class="final-score">0</span></p> 
+            <button class="restart-button">Jogar Novamente</button>
+            <button class="change-name-button">Trocar Nome</button>
+        </div>
+
+        <!-- 🧮 Área de pontuação e nome do jogador -->
+        <div class="score-container">
+            <div class="score">Pontuação: <span>0</span></div>
+            <div class="current-player">Jogador: <span id="currentPlayerName"></span></div>
+        </div>
+
+        <!-- ☁️ Elementos gráficos do jogo -->
+        <img src="./images/clouds.png" class="clouds" alt="Nuvens no céu">
+        <img src="./images/mario.gif" class="mario" alt="Personagem Mario">
+        <img src="./images/pipe.png" class="pipe" alt="Cano do jogo">
+    </div>
+
+
+    <!-- ======================================================
+         🏆 RANKING GLOBAL (LADO DIREITO)
+    ======================================================= -->
+    <aside class="leaderboard">
+        <h3>Ranking Global</h3>
+        
+        <!-- Lista ordenada de pontuações -->
+        <ol id="scoreList">
+            <!-- Os jogadores e pontuações são carregados dinamicamente via JavaScript -->
+        </ol>
+
+        <!-- Contador de jogadores -->
+        <div class="total-players">
+            Total de Jogadores: <span id="playerCount">0</span>
+        </div>
+    </aside>
+
+</body>
+</html>
